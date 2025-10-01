@@ -1,0 +1,213 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Solar Energy Company Design System - Black, Blue, White Theme */
+
+@layer base {
+  :root {
+    /* Core Colors - Solar Energy Theme */
+    --background: 0 0% 100%;
+    --foreground: 220 15% 8%;
+    
+    /* Solar Blue Palette */
+    --solar-blue: 212 100% 47%;
+    --solar-blue-light: 212 100% 70%;
+    --solar-blue-dark: 212 100% 25%;
+    --solar-blue-muted: 212 50% 85%;
+    
+    /* Energy Black Palette */
+    --energy-black: 220 15% 8%;
+    --energy-black-light: 220 10% 20%;
+    --energy-black-muted: 220 10% 40%;
+    
+    /* Pure White & Grays */
+    --pure-white: 0 0% 100%;
+    --soft-white: 220 20% 98%;
+    --light-gray: 220 15% 95%;
+    --medium-gray: 220 10% 85%;
+    
+    /* Design System Tokens */
+    --primary: var(--solar-blue);
+    --primary-foreground: var(--pure-white);
+    --primary-light: var(--solar-blue-light);
+    --primary-dark: var(--solar-blue-dark);
+    
+    --secondary: var(--energy-black);
+    --secondary-foreground: var(--pure-white);
+    --secondary-light: var(--energy-black-light);
+    
+    --accent: var(--solar-blue-light);
+    --accent-foreground: var(--energy-black);
+    
+    --muted: var(--light-gray);
+    --muted-foreground: var(--energy-black-muted);
+    
+    --card: var(--pure-white);
+    --card-foreground: var(--energy-black);
+    
+    --border: var(--medium-gray);
+    --input: var(--light-gray);
+    --ring: var(--solar-blue);
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: var(--pure-white);
+    
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(var(--solar-blue)) 0%, hsl(var(--energy-black)) 100%);
+    --gradient-solar: linear-gradient(90deg, hsl(var(--solar-blue-light)) 0%, hsl(var(--solar-blue)) 50%, hsl(var(--solar-blue-dark)) 100%);
+    --gradient-energy: linear-gradient(45deg, hsl(var(--energy-black)) 0%, hsl(var(--energy-black-light)) 100%);
+    --gradient-glow: radial-gradient(circle, hsl(var(--solar-blue) / 0.3) 0%, transparent 70%);
+    
+    /* Shadows & Effects */
+    --shadow-soft: 0 4px 6px -1px hsl(var(--energy-black) / 0.1);
+    --shadow-medium: 0 10px 15px -3px hsl(var(--energy-black) / 0.1);
+    --shadow-large: 0 25px 50px -12px hsl(var(--energy-black) / 0.25);
+    --shadow-glow: 0 0 40px hsl(var(--solar-blue) / 0.4);
+    --shadow-glow-intense: 0 0 60px hsl(var(--solar-blue) / 0.6);
+    
+    /* Animation Timings */
+    --transition-fast: 0.15s ease-out;
+    --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Hero Button with Glow Animation */
+  .btn-hero {
+    @apply bg-gradient-to-r from-primary to-primary-dark text-primary-foreground px-8 py-4 rounded-lg font-semibold;
+    @apply transition-all duration-300 transform hover:scale-105;
+    @apply shadow-lg hover:shadow-glow;
+    animation: pulse-glow 2s ease-in-out infinite alternate;
+  }
+  
+  /* Navigation Link Underline Animation */
+  .nav-link {
+    @apply relative text-foreground font-medium transition-colors duration-300 hover:text-primary;
+  }
+  
+  .nav-link::after {
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300;
+    content: '';
+  }
+  
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+  
+  /* Service Card Hover Effect */
+  .service-card {
+    @apply bg-card p-8 rounded-xl shadow-soft transition-all duration-300;
+    @apply hover:shadow-large hover:-translate-y-2 hover:scale-105;
+  }
+  
+  /* Project Card Hover Effect */
+  .project-card {
+    @apply relative overflow-hidden rounded-xl shadow-medium transition-transform duration-300;
+    @apply hover:scale-105 hover:shadow-large;
+  }
+  
+  .project-card .overlay {
+    @apply absolute inset-0 bg-gradient-to-t from-energy-black/80 to-transparent;
+    @apply opacity-0 transition-opacity duration-300;
+  }
+  
+  .project-card:hover .overlay {
+    @apply opacity-100;
+  }
+  
+  /* Input Focus Animation */
+  .input-animated {
+    @apply w-full px-4 py-3 border border-border rounded-lg bg-input;
+    @apply focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent;
+    @apply transition-all duration-300;
+  }
+  
+  /* Fade In Animation */
+  .fade-in {
+    @apply opacity-0 translate-y-8 transition-all duration-700;
+  }
+  
+  .fade-in.visible {
+    @apply opacity-100 translate-y-0;
+  }
+  
+  /* Social Media Icon Hover */
+  .social-icon {
+    @apply w-10 h-10 rounded-full bg-muted flex items-center justify-center;
+    @apply transition-all duration-300 hover:bg-primary hover:text-primary-foreground;
+    @apply hover:scale-110 hover:shadow-glow;
+  }
+}
+
+@layer utilities {
+  /* Background Gradients */
+  .bg-gradient-hero {
+    background: var(--gradient-hero);
+  }
+  
+  .bg-gradient-solar {
+    background: var(--gradient-solar);
+  }
+  
+  .bg-gradient-energy {
+    background: var(--gradient-energy);
+  }
+  
+  /* Custom Shadows */
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+  
+  .shadow-medium {
+    box-shadow: var(--shadow-medium);
+  }
+  
+  .shadow-large {
+    box-shadow: var(--shadow-large);
+  }
+  
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .shadow-glow-intense {
+    box-shadow: var(--shadow-glow-intense);
+  }
+}
+
+/* Keyframes */
+@keyframes pulse-glow {
+  0% {
+    box-shadow: var(--shadow-glow);
+  }
+  100% {
+    box-shadow: var(--shadow-glow-intense);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
